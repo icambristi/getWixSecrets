@@ -56,10 +56,10 @@ def get_secret(id: str):
         resp = requests.get(url, headers=headers, verify=certs)
         if resp.status_code == 200:
             content = resp.json()['value']
-            if isinstance(content, str):
-                secret = content
-            else:
+            try:
                 secret = json.loads(resp.json()["value"])
+            except json.decoder.JSONDecodeError:
+                secret = content
             return secret
 
         else:
@@ -94,10 +94,11 @@ def get_user_pwd(id: str) -> tuple:
         resp = requests.get(url, headers=headers, verify=certs)
         if resp.status_code == 200:
             content = resp.json()['value']
-            if isinstance(content, str):
-                secret = content
-            else:
+            try:
                 secret = json.loads(resp.json()["value"])
+            except json.decoder.JSONDecodeError:
+                secret = content
+
             if 'username' in secret and 'password' in secret:
                 return secret['username'], secret['password']
             else:

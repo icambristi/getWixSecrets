@@ -1,6 +1,6 @@
 [project]
 name = "getWixSecrets"
-version = '1.0.0'
+version = '1.0.2'
 authors = [
     { name = "Xavier Mayeur", email = "xavier@mayeur.be" }
 ]
@@ -15,8 +15,8 @@ classifiers = [
 dependencies = ['pyyaml', 'requests']
 
 [project.urls]
-"Homepage" = "https://github.com/xmayeur/getWIXSecrets"
-"Bug Tracker" = "https://github.com/xmayeur/getWIXSecrets/issues"
+"Homepage" = "https://github.com/icambristi/getWIXSecrets"
+"Bug Tracker" = "https://github.com/icambrsiti/getWIXSecrets/issues"
 
 [build-system]
 requires = ["setuptools>=61.0"]

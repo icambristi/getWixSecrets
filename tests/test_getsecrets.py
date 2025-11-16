@@ -19,7 +19,7 @@ class TestGetSecrets(unittest.TestCase):
             self.assertEqual(secret, 'test2')
 
     def test_getUpdateSecrets(self):
-        secret = gs.get_secret('test')
+        secret = gs.get_secret('cambristiGoogleServiceAccount')
         secret = 'test1'
         gs.upd_secret('test', secret)
         secret = gs.get_secret('test')

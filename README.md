@@ -1,6 +1,6 @@
 # getSecrets package
 
-getSecrets is a simple package that reads from the given engine ('secret' by default) of a Hashicorp vault
+getWIXSecrets is a simple package that reads from a WIX site secrets vault
 It can also read data from the local vault.yml file
 
 usage:
@@ -8,23 +8,21 @@ usage:
 ```
 from getSecrets import *
 
-data = get_secret(<id>, [repo:<secret>])
+data = get_secret(<id>)
 
-usr, pwd = get_user_pwd(<id> , [repo:<secret>])
+usr, pwd = get_user_pwd(<id> )
 
-updater = update_secret(<id>, <new_object>, [repo:<secret>])
-
-list = list_secret([<secret>]
+updater = update_secret(<id>, <new_object>)
 
 ```
 
 Vault parameters are stored in a config file ~/.config/.vault/.vault.yml
 
 ```
-vault:
+WIXAPI:
   token: "<access token>"
-  vault_addr: "https://vault:8200"
-  certs: "<path>/bundle.pem"
+  url: https://wwww.mysite.com
+  uri: _functions/secrets
  
 id:
   item1: 1
@@ -33,10 +31,3 @@ id:
   password: !@•?
 ```
 
-for reminder:
-bundle.pem, for own certificates, is made of, in this order:
-
-- vault certificate
-- intermediate certificate
-- root certificate# getWixSecrets
-# getWixSecrets
